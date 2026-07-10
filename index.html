@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App Portfolio — Tools for Everyday Deen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E2A2B;
+    --ink-deep:#081C1D;
+    --parchment:#F5EEDD;
+    --parchment-soft:#EFE6CF;
+    --emerald:#1F6F5C;
+    --gold:#C9A24B;
+    --rust:#A64B2A;
+    --text-on-dark: rgba(245,238,221,0.86);
+    --text-on-dark-dim: rgba(245,238,221,0.58);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--parchment);
+    color:var(--ink-deep);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  /* ---------- Lattice pattern (signature motif) ---------- */
+  .lattice-bg{
+    background-image:
+      radial-gradient(circle at 50% 50%, transparent 0, transparent 9px, rgba(201,162,75,0.16) 9.5px, rgba(201,162,75,0.16) 10px, transparent 10.5px),
+      linear-gradient(rgba(201,162,75,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,162,75,0.08) 1px, transparent 1px);
+    background-size: 46px 46px, 46px 46px, 46px 46px;
+    background-position: 0 0, 0 0, 0 0;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:relative;
+    background:
+      radial-gradient(ellipse at 20% -10%, rgba(201,162,75,0.18), transparent 55%),
+      linear-gradient(180deg, var(--ink-deep) 0%, var(--ink) 100%);
+    color:var(--text-on-dark);
+    padding: 88px 24px 96px;
+    overflow:hidden;
+  }
+  header .lattice-bg{
+    position:absolute; inset:0; opacity:0.5;
+  }
+  .header-inner{
+    position:relative;
+    max-width:960px;
+    margin:0 auto;
+    text-align:center;
+  }
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:22px;
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+  }
+  .eyebrow .rule{
+    width:34px; height:1px; background:var(--gold); display:inline-block; opacity:0.7;
+  }
+  h1{
+    font-family:'Amiri', serif;
+    font-weight:700;
+    font-size:clamp(2.4rem, 5vw, 3.9rem);
+    line-height:1.12;
+    margin:0 0 22px;
+    color:var(--parchment);
+    letter-spacing:0.01em;
+  }
+  header p.lede{
+    font-size:17px;
+    line-height:1.7;
+    color:var(--text-on-dark-dim);
+    max-width:620px;
+    margin:0 auto;
+    font-weight:400;
+  }
+  .header-star{
+    width:52px; height:52px; margin:0 auto 28px; display:block; opacity:0.92;
+  }
+  .header-star path{ fill:var(--gold); }
+
+  /* ---------- Main / grid ---------- */
+  main{
+    max-width:1080px;
+    margin:0 auto;
+    padding: 68px 24px 100px;
+  }
+  .section-label{
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--emerald);
+    margin:0 0 8px;
+  }
+  .section-title{
+    font-family:'Amiri', serif;
+    font-weight:700;
+    font-size:1.9rem;
+    color:var(--ink-deep);
+    margin:0 0 44px;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:28px;
+  }
+  @media (max-width:760px){
+    .grid{grid-template-columns:1fr;}
+    header{padding:64px 20px 72px;}
+    main{padding:52px 18px 72px;}
+  }
+
+  .card{
+    position:relative;
+    background:var(--parchment-soft);
+    border:1px solid rgba(14,42,43,0.10);
+    border-radius:2px;
+    padding:34px 30px 30px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+  }
+  .card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 18px 40px -18px rgba(14,42,43,0.35);
+    border-color:rgba(201,162,75,0.5);
+  }
+  .card::before{
+    content:"";
+    position:absolute;
+    top:0; left:0;
+    width:100%; height:3px;
+    background:linear-gradient(90deg, var(--emerald), var(--gold));
+    opacity:0;
+    transition:opacity 0.28s ease;
+  }
+  .card:hover::before{ opacity:1; }
+
+  .card-top{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .card-star{
+    width:46px; height:46px; flex-shrink:0;
+  }
+  .card-star path{ fill:var(--emerald); }
+  .card-index{
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    color:rgba(14,42,43,0.42);
+    letter-spacing:0.05em;
+    padding-top:4px;
+  }
+
+  .card h3{
+    font-family:'Amiri', serif;
+    font-weight:700;
+    font-size:1.5rem;
+    margin:2px 0 0;
+    color:var(--ink-deep);
+  }
+  .card p.desc{
+    font-size:14.5px;
+    line-height:1.65;
+    color:rgba(14,42,43,0.72);
+    margin:0;
+    flex-grow:1;
+  }
+
+  .cta{
+    align-self:flex-start;
+    margin-top:6px;
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    background:var(--ink-deep);
+    color:var(--parchment);
+    text-decoration:none;
+    font-family:'Inter', sans-serif;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:0.02em;
+    padding:12px 20px;
+    border:1px solid var(--ink-deep);
+    border-radius:2px;
+    cursor:pointer;
+    transition:background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+  }
+  .cta:hover{
+    background:var(--gold);
+    border-color:var(--gold);
+    color:var(--ink-deep);
+  }
+  .cta:focus-visible{
+    outline:2px solid var(--emerald);
+    outline-offset:3px;
+  }
+  .cta svg{ width:14px; height:14px; }
+  .cta svg path{ fill:currentColor; }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--ink-deep);
+    color:var(--text-on-dark-dim);
+    text-align:center;
+    padding:34px 20px;
+    font-size:13px;
+    font-family:'Space Mono', monospace;
+    letter-spacing:0.04em;
+  }
+  footer span{ color:var(--gold); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="lattice-bg"></div>
+  <div class="header-inner">
+    <svg class="header-star" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 2 L61 33 L92 26 L67 47 L98 55 L65 58 L78 88 L50 68 L22 88 L35 58 L2 55 L33 47 L8 26 L39 33 Z" fill-rule="evenodd"/>
+    </svg>
+    <p class="eyebrow"><span class="rule"></span>App Portfolio<span class="rule"></span></p>
+    <h1>Muhammad Apps</h1>
+    <p class="lede">A small suite of focused apps for Qur'an memorization, daily dhikr, Urdu writing, and Sunnah habits — designed to be simple, reliable, and easy to pick up in a busy day.</p>
+  </div>
+</header>
+
+<main>
+  <p class="section-label">The Apps</p>
+  <h2 class="section-title">Four tools, one purpose</h2>
+
+  <div class="grid">
+
+    <!-- Card 1 -->
+    <div class="card">
+      <div class="card-top">
+        <svg class="card-star" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 5 L59 32 L86 26 L66 45 L93 52 L65 55 L76 82 L50 65 L24 82 L35 55 L7 52 L34 45 L14 26 L41 32 Z"/>
+        </svg>
+        <span class="card-index">01</span>
+      </div>
+      <h3>Hifaz Tracker</h3>
+      <p class="desc">A Qur'an memorization tracker for students and teachers. Log Sabaq, Sabqi, and Manzil progress, review history at a glance, and keep every student's Hifz journey organized in one place.</p>
+      <a href="https://developer.apkpure.com/console/com.qurantracker.hifaz" class="cta">Download
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+      </a>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <div class="card-top">
+        <svg class="card-star" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 5 L59 32 L86 26 L66 45 L93 52 L65 55 L76 82 L50 65 L24 82 L35 55 L7 52 L34 45 L14 26 L41 32 Z"/>
+        </svg>
+        <span class="card-index">02</span>
+      </div>
+      <h3>Tasbeeh &amp; Dua Counter</h3>
+      <p class="desc">A digital counter for dhikr and daily duas. Set custom targets, switch between counters instantly, and keep a gentle running record of your remembrance throughout the day.</p>
+      <a href="https://developer.apkpure.com/console/com.example.tasbeeh_counter" class="cta">Download
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+      </a>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card">
+      <div class="card-top">
+        <svg class="card-star" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 5 L59 32 L86 26 L66 45 L93 52 L65 55 L76 82 L50 65 L24 82 L35 55 L7 52 L34 45 L14 26 L41 32 Z"/>
+        </svg>
+        <span class="card-index">03</span>
+      </div>
+      <h3>Urdu Word 2.1</h3>
+      <p class="desc">A lightweight Urdu word processor with full right-to-left support. Write, format, and export documents in clean Urdu script, without fighting a layout built for another language.</p>
+      <a href="https://developer.apkpure.com/console/com.example.urdu_document_editor" class="cta">Download
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+      </a>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="card">
+      <div class="card-top">
+        <svg class="card-star" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 5 L59 32 L86 26 L66 45 L93 52 L65 55 L76 82 L50 65 L24 82 L35 55 L7 52 L34 45 L14 26 L41 32 Z"/>
+        </svg>
+        <span class="card-index">04</span>
+      </div>
+      <h3>Sunnat Tracker</h3>
+      <p class="desc">A simple habit tracker for daily Sunnah practices. Check off each act as you complete it, watch your weekly consistency build, and keep small good habits from slipping away.</p>
+      <a href="https://developer.apkpure.com/console/com.example.sunnah_tracker" class="cta">Download
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+      </a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <p style="margin: 0 0 12px;">Websites aur apps bnany ky leye rabita kary</p>
+  <p style="margin: 0;">
+    <a href="mailto:muhammadali46@gmail.com" style="color: var(--gold); text-decoration: none;">muhammadali46@gmail.com</a>
+    <span style="margin: 0 8px;">·</span>
+    <a href="https://wa.me/923149663093" style="color: var(--gold); text-decoration: none;">+923149663093</a>
+  </p>
+</footer>
+
+</body>
+</html>
